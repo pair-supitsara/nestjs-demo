@@ -1,9 +1,20 @@
-import { Controller, Get, Post } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Post,
+  Param,
+  Query,
+  Body,
+  Headers,
+  Ip,
+} from '@nestjs/common';
 
 @Controller('users')
 export class UsersController {
-  @Get('/{:id}')
-  public getUsers() {
+  @Get('/:id{/:optional}') // <== This is optional parameter
+  public getUsers(@Param('id') params: any, @Query('limit') query: any) {
+    console.log(params);
+    console.log(query);
     return [
       {
         id: 1,
@@ -17,7 +28,14 @@ export class UsersController {
   }
 
   @Post()
-  public createUsers() {
+  public createUsers(
+    @Body() body: any,
+    @Headers() headers: any,
+    @Ip() ip: any) {
+
+    console.log(body);
+    console.log(headers);
+    console.log(ip);
     return 'you send a post request to create user';
   }
 }
